@@ -84,4 +84,22 @@ class HomeCubit extends Cubit<HomeStates> {
       debugPrint("❌ Error saving user to table: $e");
     }
   }
+
+  bool _isArabicLang = false;
+  TranslationModel? _translationModel;
+
+  bool get isArabicLang => _isArabicLang;
+
+  TranslationModel? get translationModel => _translationModel;
+
+  void setAppLanguage({
+    required bool isArabic,
+    required String translations,
+  }) {
+    final newModel = TranslationModel.fromJson(json.decode(translations));
+    if (_isArabicLang == isArabic && _translationModel == newModel) return;
+    _isArabicLang = isArabic;
+    _translationModel = newModel;
+    emit(HomeLanguageUpdatedState());
+  }
 }

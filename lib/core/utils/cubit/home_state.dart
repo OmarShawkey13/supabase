@@ -31,3 +31,5 @@ class HomeSignupErrorState extends HomeStates {
 
   HomeSignupErrorState(this.message);
 }
+
+class HomeLanguageUpdatedState extends HomeStates {}

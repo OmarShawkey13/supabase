@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medical/core/utils/constants/constants.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -7,7 +8,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Home'),
+        title: Text(appTranslation().get('app_name')),
       ),
       body: const Center(
         child: Column(
